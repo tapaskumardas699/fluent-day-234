@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fluent Quiz Challenge Day3</title>
+  <style>
+    :root {
+      --primary:#ff0000;
+      --bg:#111;
+      --text:#fff;
+      --accent:#ff3b3b;
+      --card:#1a1a1a;
+      --muted:#aaa;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+    }
+    .container {
+      width:95%;
+      max-width:960px;
+      background:var(--card);
+      border:2px solid var(--accent);
+      border-radius:12px;
+      box-shadow:0 0 25px rgba(255,0,0,0.2);
+      padding:24px;
+    }
+    header {
+      text-align:center;
+      margin-bottom:20px;
+    }
+    header h1 {
+      margin:0;
+      font-size:1.8rem;
+      color:var(--accent);
+    }
+    header p {color:var(--muted);margin:6px 0 0 0;}
+    table {
+      width:100%;
+      border-collapse:collapse;
+      margin-top:20px;
+    }
+    th, td {
+      border:1px solid var(--accent);
+      padding:12px;
+      text-align:left;
+    }
+    th {
+      background:var(--accent);
+      color:var(--bg);
+    }
+    tr:nth-child(even) { background:#222; }
+    tr:nth-child(odd) { background:#181818; }
+    tr:hover { background:#300; }
+    .btn {
+      background:var(--accent);
+      color:var(--bg);
+      border:none;
+      border-radius:6px;
+      padding:8px 14px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+    .score {
+      margin-top:20px;
+      text-align:right;
+      font-weight:700;
+      color:var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Fluent Quiz Challenge — Day 3</h1>
+      <p>Red & Black Theme • Table Format</p>
+    </header>
+
+    <table id="quizTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Question</th>
+          <th>Options</th>
+          <th>Your Answer</th>
+          <th>Result</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="score" id="score">Score: 0</div>
+  </div>
+
+  <script>
+    const questions = [
+      {q:"What is Fluent described as in its “Getting Started” page?",opts:["A traditional single-VM blockchain","A blended execution network combining multiple VMs","A centralized database solution","A peer-to-peer file storage system"],a:1},
+      {q:"Which VMs does Fluent aim to blend?",opts:["EVM, JVM, and CLR","EVM, WASM, and SVM","JVM, WASM, and LLVM","EVM, Python VM, and Ruby VM"],a:1},
+      {q:"According to the docs, what problem does Fluent remove or reduce?",opts:["The need for consensus algorithms","The need for cryptographic signatures","The friction and bridging between different VMs","The need for smart contracts"],a:2},
+      {q:"Who is the primary audience for the Fluent documentation?",opts:["Frontend web designers","Network hardware engineers","Smart contract developers deploying on Fluent","End users using a mobile wallet"],a:2},
+      {q:"What tool is described as 'your new best friend' in the Fluent docs?",opts:["remix","truffle","gblend","hardhat"],a:2},
+      {q:"Which of these is not a stated benefit or feature of Fluent?",opts:["True cross-VM composability","Ability to call Rust and Solidity contracts directly","Using new, untested wallet standards","Ethereum L2 security guarantees"],a:2},
+      {q:"Which language support is explicitly mentioned as currently available in the public testnet?",opts:["Go and Python","Solidity and Rust","JavaScript and Java","C# and Haskell"],a:1},
+      {q:"What is not yet fully supported according to the docs?",opts:["More programming languages","Using bridges between VMs","Public testnet deployment","Wallet integration"],a:0},
+      {q:"What is the name of the SDK mentioned in the docs?",opts:["FluentJS SDK","Fluentbase SDK","FluentCore SDK","FluentNet SDK"],a:1},
+      {q:"Which of these is not a category listed in the top navigation of the Docs site?",opts:["Developer Guides","Infrastructure","Knowledge Base","Marketing Strategies"],a:3}
+    ];
+
+    const tbody=document.querySelector('#quizTable tbody');
+    const scoreEl=document.getElementById('score');
+    let score=0;
+
+    questions.forEach((q,i)=>{
+      const row=document.createElement('tr');
+      const optSelect=document.createElement('select');
+      optSelect.innerHTML='<option value="">Select</option>'+q.opts.map((o,oi)=>`<option value="${oi}">${o}</option>`).join('');
+      const result=document.createElement('td');
+
+      optSelect.addEventListener('change',()=>{
+        const sel=Number(optSelect.value);
+        if(sel===q.a){
+          result.textContent='✔ Correct';
+          result.style.color='lime';
+          score++;
+        }else{
+          result.textContent='✖ Wrong';
+          result.style.color='red';
+        }
+        scoreEl.textContent=`Score: ${score}`;
+        optSelect.disabled=true;
+      });
+
+      row.innerHTML=`<td>${i+1}</td><td>${q.q}</td>`;
+      const optTd=document.createElement('td');optTd.appendChild(optSelect);
+      const ansTd=document.createElement('td');ansTd.textContent='';
+      row.appendChild(optTd);
+      row.appendChild(ansTd);
+      row.appendChild(result);
+      tbody.appendChild(row);
+    });
+  </script>
+</body>
+</html>
